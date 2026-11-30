@@ -1,0 +1,21 @@
+{
+  "schema": "tabpfn4re.package-checksums.v1",
+  "purpose": "Integrity of the package, not independent verification of original predictions",
+  "files": {
+    ".gitattributes": "b050d2739a67a6efb0747867d42873bcd532aed0f86d3a9bcee6e03033bf0d6a",
+    ".github/workflows/verify-results.yml": "6dea3b5d4cde5d178c201a2bf01579d1cd9f6e8df75785c791a493192bcbf998",
+    ".gitignore": "b4bceb1f8fed42e8b0d2701909f34b28634106493db12455bbaddcccc46ca6de",
+    "notices/TABPFN35-LICENSE.txt": "9570fdd687bb76ed45499412ad57d6ba949848e6d731f1242572bb57f2f73ae1",
+    "protocols/singapore_hdb_rpi_minimal_q1_global_20261023.md": "7291aa288dbcbc0a203a0eb68e17a16fb0226f4d0e3e81b18725b338ccc58a74",
+    "PROVENANCE.json": "a394760f5eab70292187451edf9e2e13670c58930a8dddb7ea22cfeb2157dddc",
+    "README.md": "21e441fa7e85afa66c2bc27096916e9f7cbf6f35f31324bf4ea53a85a3ad1eef",
+    "reference_code/README.md": "c7f7ea0db6277dd62c4e49a4b8d4855a594a32db4ad873f9813a4858462f5598",
+    "reference_code/run_singapore_hdb_model_a_rpi_minimal_q1_global_20261023.py": "276f226cda39699f3c9b78ef7642d70869680eb867ef4ab4116474eb3002d317",
+    "reference_code/run_singapore_hdb_pit_c10000_20261027.py": "781d4d5fc36e0036fe8d2e5abd7fc43a5477027bd463741425d9bf4a8ebc753d",
+    "REPRODUCTION.md": "fcb5397f77c84f298bef4d1f012e2ed07a53824ec0d6f4b2384f52a367824b91",
+    "results/model_a_prefit_evidence.json": "0b8970303f4c05ff21f589696781e08a61f4f09e7cdad20e237cd3d67c29f40f",
+    "results/model_a_q1_2024.json": "8c0dd2912f9419723f0395b2ddee644b6632ec23d36ffbdb2135c4bc9453923f",
+    "results/seven_specialists_2024.json": "a9711eb8e15c9d0e63e10718ed595c9ae327d90b08a4c4709eab06a05992888f",
+    "scripts/verify_results.py": "7a54dfdc4bed163b9613200326b4547244c1a1a2b52d6de09c48a99147fd797a"
+  }
+}

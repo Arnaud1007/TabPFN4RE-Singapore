@@ -1,0 +1,89 @@
+{
+  "checkpoint_sha256": "ece4d67eadfea42eb0e610df5189bea60cb7f31073d81e9c7a019b76eacf0be3",
+  "configuration": {
+    "attempt_id": "hdb-sg-model-a-geocoordinate-rpi-minimal-q1-global-2024-c1000-s20261020-r1",
+    "checkpoint_sha256": "ece4d67eadfea42eb0e610df5189bea60cb7f31073d81e9c7a019b76eacf0be3",
+    "evaluation_year": 2024,
+    "model_family": "official_pretrained_tabpfn_3_5",
+    "prefit_audit_sha256": "f0cd3385086cb4718f1d6c891a8719b8b88411a614a72db274c7314bf3061cfb",
+    "protected_2025_test_used": false,
+    "protected_2026_test_used": false,
+    "rpi_policy": "actual RPI through q-2; forecast previous Q4 q-1 for Q1; global flat-type c1000 context"
+  },
+  "context_rows": 1000,
+  "estimators": 8,
+  "evaluation_rows": 89,
+  "features": [
+    "town",
+    "building_token",
+    "storey_midpoint",
+    "floor_area_sqm",
+    "flat_model",
+    "lease_commence_year",
+    "building_age_months",
+    "registration_year",
+    "registration_month",
+    "building_easting_km",
+    "building_northing_km",
+    "prior_building_unit_price_median_rpi_normalized",
+    "prior_building_transactions_log1p",
+    "prior_town_type_unit_price_median_rpi_normalized",
+    "prior_town_type_transactions_12m_log1p",
+    "prior_similarity_comparable_unit_price_geomean_k3_rpi_normalized",
+    "local_market_condition_score"
+  ],
+  "independent_validation": false,
+  "limitations": [
+    "Exploratory selected cohort after outcome exposure; unsuitable for model selection or a general accuracy claim.",
+    "Only 89 selected properties, not the whole Singapore or HDB market.",
+    "Historical first-publication dates and RPI revisions are not exhaustively reconstructed.",
+    "The original local HDB source authorization conflict is unresolved; no source rows were read for this package.",
+    "Exact re-inference from a clean clone is not provided by this evidence-only package."
+  ],
+  "metrics": {
+    "above_counts": {
+      "10": 0,
+      "20": 0,
+      "5": 11
+    },
+    "ape_percentiles": {
+      "100": 9.257774442933808,
+      "50": 2.400860096018472,
+      "75": 4.275384222621158,
+      "90": 5.103033502387456,
+      "95": 6.0101944150756825,
+      "99": 7.437430495475418,
+      "99.9": 9.075740048187981
+    },
+    "mae_sgd": 13204.522919362948,
+    "mape_percent": 2.7172832805268072,
+    "maximum_absolute_error_sgd": 48242.48840357037,
+    "mdape_percent": 2.400860096018472,
+    "r2": 0.9645858559431663,
+    "rmse_sgd": 16785.944403179517,
+    "rows": 89,
+    "wape_percent": 2.7565865665374156,
+    "within_percent": {
+      "10": 100.0,
+      "20": 100.0,
+      "5": 87.64044943820225
+    }
+  },
+  "model": "official_pretrained_TabPFN_3.5",
+  "model_version": "V3_5",
+  "new_inference_performed_for_showcase": false,
+  "population": "selected 3 ROOM / Model A cohort, January-March 2024",
+  "result_id": "model-a-q1-2024-89",
+  "schema": "tabpfn4re.showcase.existing-result.v1",
+  "seed": 20261020,
+  "source_evidence": {
+    "original_prefit_sha256": "f0cd3385086cb4718f1d6c891a8719b8b88411a614a72db274c7314bf3061cfb",
+    "original_result_sha256": "da451e289855e21bd3d07082a38f74ef33c83b7a1f55649c68feedcd84543ec4",
+    "prediction_sha256_recorded": "4ba07661b427c56312df2461ea81bd7adc0703e82563c584dd2d72c68a208c9b",
+    "protocol_sha256_recorded": "7291aa288dbcbc0a203a0eb68e17a16fb0226f4d0e3e81b18725b338ccc58a74",
+    "recorded_prefit_sha256": "f0cd3385086cb4718f1d6c891a8719b8b88411a614a72db274c7314bf3061cfb",
+    "result_relative_path": "artifacts/singapore_hdb_model_a_rpi_minimal_q1_global_20261023_v1/hdb-sg-model-a-geocoordinate-rpi-minimal-q1-global-2024-c1000-s20261020-r1.json",
+    "source_projection_sha256_recorded": "be8ac4afd695301567aa535189e4ca894ac5532430294c0707472b9923aaf9ca"
+  },
+  "status": "archived_exploratory_result_not_independent_validation"
+}

@@ -1,0 +1,37 @@
+{
+  "publication_authorization": "User explicitly requested GitHub publication of this two-result research package on 2026-11-30.",
+  "commercial_use_authorization": "Not established; publication does not confer commercial model, data, or output rights.",
+  "included_reference_files": [
+    {
+      "archive_relative_path": "scripts/run_singapore_hdb_model_a_rpi_minimal_q1_global_20261023.py",
+      "archive_sha256": "276f226cda39699f3c9b78ef7642d70869680eb867ef4ab4116474eb3002d317",
+      "copy_sha256": "276f226cda39699f3c9b78ef7642d70869680eb867ef4ab4116474eb3002d317",
+      "historical_run_code_identity_verified": false,
+      "package_relative_path": "reference_code/run_singapore_hdb_model_a_rpi_minimal_q1_global_20261023.py"
+    },
+    {
+      "archive_relative_path": "scripts/run_singapore_hdb_pit_c10000_20261027.py",
+      "archive_sha256": "781d4d5fc36e0036fe8d2e5abd7fc43a5477027bd463741425d9bf4a8ebc753d",
+      "copy_sha256": "781d4d5fc36e0036fe8d2e5abd7fc43a5477027bd463741425d9bf4a8ebc753d",
+      "historical_run_code_identity_verified": false,
+      "package_relative_path": "reference_code/run_singapore_hdb_pit_c10000_20261027.py"
+    },
+    {
+      "archive_relative_path": "experiments/singapore_hdb_rpi_minimal_q1_global_20261023.md",
+      "archive_sha256": "7291aa288dbcbc0a203a0eb68e17a16fb0226f4d0e3e81b18725b338ccc58a74",
+      "copy_sha256": "7291aa288dbcbc0a203a0eb68e17a16fb0226f4d0e3e81b18725b338ccc58a74",
+      "historical_run_code_identity_verified": false,
+      "package_relative_path": "protocols/singapore_hdb_rpi_minimal_q1_global_20261023.md"
+    }
+  ],
+  "new_inference_performed": false,
+  "packaged_at_utc": "2026-11-30T18:11:57.495845+00:00",
+  "raw_data_or_weights_distributed": false,
+  "raw_rows_read_for_packaging": false,
+  "reference_code_is_current_archive_snapshot_not_a_verified_historical_code_lock": true,
+  "result_records_are_allowlisted_projections_of_original_aggregates": true,
+  "schema": "tabpfn4re.two-existing-results-package.v1",
+  "source_branch_observed": "milestone/u1",
+  "source_head_observed": "b47845ab98b38aa3b7004e26c972ff9393a33eea",
+  "standalone_model_reproduction_available": false
+}

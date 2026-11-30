@@ -1,0 +1,2 @@
+# Preserve the bytes bound by MANIFEST.sha256.json across platforms.
+* -text

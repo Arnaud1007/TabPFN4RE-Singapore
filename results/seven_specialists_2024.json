@@ -1,0 +1,124 @@
+{
+  "attempt_id": "hdb-sg-pit-conservative-rpi-c10000-s20261020-20261027-r1",
+  "backend": "ROCm experimental AOTriton",
+  "checkpoint_sha256": "ece4d67eadfea42eb0e610df5189bea60cb7f31073d81e9c7a019b76eacf0be3",
+  "conservative_assumptions": [
+    "first day of registration month is the prediction origin",
+    "q-1 final RPI never assumed published, even when a later month may have it"
+  ],
+  "context_rows_by_type": {
+    "0": 64,
+    "1": 2866,
+    "2": 10000,
+    "3": 10000,
+    "4": 10000,
+    "5": 10000,
+    "6": 74
+  },
+  "context_rows_total": 43004,
+  "corrections": [
+    "q and q-1 historical-sale RPI extrapolated from q-2/q-3 at each feature row origin",
+    "2023 Q4 training target normalized by as-of forecast because 2024-01-01 precedes final release"
+  ],
+  "estimators": 8,
+  "evaluation_rows": 4000,
+  "features": [
+    "town",
+    "building_token",
+    "storey_midpoint",
+    "floor_area_sqm",
+    "flat_model",
+    "lease_commence_year",
+    "building_age_months",
+    "registration_year",
+    "registration_month",
+    "prior_building_unit_price_median_rpi_normalized",
+    "prior_building_transactions_log1p",
+    "prior_town_type_unit_price_median_rpi_normalized",
+    "prior_town_type_transactions_12m_log1p",
+    "prior_size_comparable_unit_price_median_rpi_normalized",
+    "local_market_condition_score"
+  ],
+  "historical_feature_audit": {
+    "history_source_roles": [
+      0
+    ],
+    "history_source_rows": 169150,
+    "maximum_history_month_minus_query_month": -1,
+    "same_month_labels_excluded": true,
+    "training_missing_counts": {
+      "local_market_condition_score": 3062,
+      "prior_building_transactions_log1p": 0,
+      "prior_building_unit_price_median_rpi_normalized": 5042,
+      "prior_size_comparable_unit_price_median_rpi_normalized": 358,
+      "prior_town_type_transactions_12m_log1p": 0,
+      "prior_town_type_unit_price_median_rpi_normalized": 358
+    },
+    "validation_labels_used": false,
+    "validation_missing_counts": {
+      "local_market_condition_score": 160,
+      "prior_building_transactions_log1p": 0,
+      "prior_building_unit_price_median_rpi_normalized": 163,
+      "prior_size_comparable_unit_price_median_rpi_normalized": 0,
+      "prior_town_type_transactions_12m_log1p": 0,
+      "prior_town_type_unit_price_median_rpi_normalized": 0
+    }
+  },
+  "independent_validation": false,
+  "limitations": [
+    "Retrospective 2024 development result following model exploration and post-score RPI corrections; not a fresh independent final test.",
+    "Strict-prior registration features do not prove historical public availability of each source record.",
+    "The original local HDB source authorization conflict is unresolved; no source rows were read for this package.",
+    "Exact re-inference from a clean clone is not provided by this evidence-only package."
+  ],
+  "metrics": {
+    "above_counts": {
+      "10": 288,
+      "20": 16,
+      "5": 1279
+    },
+    "ape_percentiles": {
+      "100": 41.620719776470835,
+      "50": 3.275539382040498,
+      "75": 5.8617314988111,
+      "90": 8.946909886955156,
+      "95": 11.011437710821639,
+      "99": 16.78248190050124,
+      "99.9": 29.955530642489247
+    },
+    "mae_sgd": 28112.791953324042,
+    "mape_percent": 4.213160854510286,
+    "maximum_absolute_error_sgd": 284394.48741088854,
+    "mdape_percent": 3.275539382040498,
+    "r2": 0.9737996238710043,
+    "rmse_sgd": 40764.86158828524,
+    "rows": 4000,
+    "wape_percent": 4.326842048106477,
+    "within_percent": {
+      "10": 92.80000000000001,
+      "20": 99.6,
+      "5": 68.025
+    }
+  },
+  "model": "official_pretrained_TabPFN_3.5",
+  "model_version": "V3_5",
+  "new_inference_performed_for_showcase": false,
+  "population": "matched 4,000-row 2024 HDB development screen",
+  "protected_2026_test_used": false,
+  "result_id": "seven-specialists-2024-4000",
+  "schema": "tabpfn4re.showcase.existing-result.v1",
+  "seed": 20261020,
+  "source_evidence": {
+    "context_membership_sha256_recorded": "8c5eb563c7b05f62ac7e63aa51d3f74dd79bf090a35db2f3df6779f20c0923ce",
+    "matched_benchmark_metrics_match": true,
+    "matched_benchmark_result_hash_matches": true,
+    "matched_benchmarks_relative_path": "artifacts/singapore_hdb_pit_audit_20261027/matched_benchmarks.json",
+    "matched_benchmarks_sha256": "75bc4d063fbca63b73fc26ae8e73d7eea1f43bab2cf3497120f22fa27be84b85",
+    "original_result_sha256": "e6b6996f058ea9d34cefd92b9cd958469e30cdf2db71b8da1a3cd212f6a01461",
+    "prediction_sha256_recorded": "5a0fad3889726e4887fd3b37b44ac49c876994ae9ea111db2ffd9b6a8f0237ba",
+    "result_relative_path": "artifacts/singapore_hdb_pit_c10000_20261027/corrected_c10000.json",
+    "source_projection_sha256_recorded": "be8ac4afd695301567aa535189e4ca894ac5532430294c0707472b9923aaf9ca"
+  },
+  "specialist_routing": "one specialist per flat type, seven specialists; deterministic routing",
+  "status": "archived_corrected_retrospective_development_result"
+}

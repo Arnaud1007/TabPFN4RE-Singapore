@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+data/
+private/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.npz
+*.dpapi
+*.salt
+*.predictions.csv
