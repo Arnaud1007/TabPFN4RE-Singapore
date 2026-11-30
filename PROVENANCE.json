@@ -1,6 +1,20 @@
 {
-  "publication_authorization": "User explicitly requested GitHub publication of this two-result research package on 2026-11-30.",
+  "approved_oct20_source_read_for_owner_side_frozen_input_export": true,
   "commercial_use_authorization": "Not established; publication does not confer commercial model, data, or output rights.",
+  "derived_historical_model_inputs_distributed": true,
+  "exact_historical_model_inputs_included": true,
+  "fresh_official_snapshot_hashes_and_loader_validated": true,
+  "fresh_official_snapshots_included": "data/official_2026-11-29; separate from historical result inputs",
+  "historical_input_location": "data/reproduction_2024",
+  "historical_input_source_reconciliation": "Separate Oct20 approved research snapshot verified against acquisition/projection hashes; quarantined Oct16 input not accessed",
+  "historical_raw_data_or_weights_distributed": false,
+  "historical_reproduction_validation": {
+    "clean_checkout": "Model A inference and both input/test suites verified from a fresh GitHub clone; guard blocked original archive data/source access; zero forbidden accesses",
+    "model_a": "All 89 predictions regenerated bit-identically; exact MAPE and MdAPE match",
+    "seven_specialists": "All 4000 predictions regenerated bit-identically; exact MAPE and MdAPE match"
+  },
+  "historical_reproduction_verified_at_utc": "2026-11-30T21:36:30.050069+00:00",
+  "historical_result_predictions_regenerated": true,
   "included_reference_files": [
     {
       "archive_relative_path": "scripts/run_singapore_hdb_model_a_rpi_minimal_q1_global_20261023.py",
@@ -24,26 +38,16 @@
       "package_relative_path": "protocols/singapore_hdb_rpi_minimal_q1_global_20261023.md"
     }
   ],
-  "historical_result_predictions_regenerated": false,
-  "synthetic_smoke_inference_performed": true,
   "packaged_at_utc": "2026-11-30T19:11:57.495845+01:00",
-  "historical_raw_data_or_weights_distributed": false,
-  "fresh_official_snapshots_included": "data/official_2026-11-29; separate from historical result inputs",
-  "repository_visibility": "private",
   "portable_2026_runner_included": true,
-  "historical_raw_rows_read_for_packaging": false,
-  "fresh_official_snapshot_hashes_and_loader_validated": true,
+  "publication_authorization": "User explicitly requested GitHub publication of this two-result research package on 2026-11-30.",
+  "quarantined_oct16_input_accessed": false,
   "reference_code_is_current_archive_snapshot_not_a_verified_historical_code_lock": true,
+  "repository_visibility": "private",
   "result_records_are_allowlisted_projections_of_original_aggregates": true,
   "schema": "tabpfn4re.two-existing-results-with-portable-runner.v2",
   "source_branch_observed": "milestone/u1",
   "source_head_observed": "b47845ab98b38aa3b7004e26c972ff9393a33eea",
   "standalone_exact_historical_model_reproduction_available": true,
-  "exact_historical_model_inputs_included": true,
-  "historical_input_location": "data/reproduction_2024",
-  "historical_input_source_reconciliation": "Separate Oct20 approved research snapshot verified against acquisition/projection hashes; quarantined Oct16 input not accessed",
-  "historical_reproduction_validation": {
-    "model_a": "89 predictions regenerated bit-identically, exact original MAPE and MdAPE",
-    "seven_specialists": "full 4000-row regeneration in progress"
-  }
+  "synthetic_smoke_inference_performed": true
 }

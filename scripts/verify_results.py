@@ -35,8 +35,30 @@ def main():
             if evidence["recorded_prefit_sha256"] != evidence["original_prefit_sha256"]:
                 raise ValueError("recorded and observed original prefit hashes differ")
         print(f"{result['result_id']}: {mape:.6f}% MAPE, {rows:,} rows, TabPFN 3.5")
-    print(f"Verified {len(manifest['files'])} package checksums and both stored result records.")
-    print("Integrity check only; model predictions were not regenerated.")
+    for archived_name, regenerated_name, experiment in (
+        ("model_a_q1_2024.json", "model_a_regenerated.json", "model_a"),
+        ("seven_specialists_2024.json", "seven_specialists_regenerated.json", "seven_specialists"),
+    ):
+        archived = json.loads((ROOT / "results" / archived_name).read_text())
+        regenerated = json.loads((ROOT / "results/reproduction" / regenerated_name).read_text())
+        if not regenerated["new_model_inference_performed"] or not regenerated["bit_identical_historical_predictions"]:
+            raise ValueError(f"published reproduction is not exact: {experiment}")
+        if regenerated["prediction_sha256"] != archived["source_evidence"]["prediction_sha256_recorded"]:
+            raise ValueError(f"regenerated historical prediction hash differs: {experiment}")
+        if regenerated["metrics"] != archived["metrics"]:
+            raise ValueError(f"regenerated historical metrics differ: {experiment}")
+        if regenerated["checkpoint_sha256"] != CHECKPOINT:
+            raise ValueError("regenerated result used a different checkpoint")
+        if regenerated["runner_sha256"] != hashlib.sha256((ROOT / "src/tabpfn4re_hdb/reproduce.py").read_bytes()).hexdigest():
+            raise ValueError("published reproduction runner differs from the executed code")
+        input_manifest = ROOT / "data/reproduction_2024" / experiment / "manifest.json"
+        if regenerated["input_manifest_sha256"] != hashlib.sha256(input_manifest.read_bytes()).hexdigest():
+            raise ValueError("published reproduction inputs differ from the executed inputs")
+    clean = json.loads((ROOT / "results/reproduction/clean_checkout_verification.json").read_text())
+    if not clean["source_loaded_from_clean_checkout"] or not clean["original_archive_access_guard_enabled"] or clean["original_archive_access_attempts"] != 0:
+        raise ValueError("clean-checkout source/data isolation verification failed")
+    print(f"Verified {len(manifest['files'])} package checksums, both historical records and their exact regenerated reports.")
+    print("This command checks the committed evidence; use the two reproduction commands to run inference again.")
     return 0
 
 

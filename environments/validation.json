@@ -1,29 +1,45 @@
 {
-  "model": "official_pretrained_TabPFN_3.5",
   "checkpoint_sha256": "ece4d67eadfea42eb0e610df5189bea60cb7f31073d81e9c7a019b76eacf0be3",
-  "synthetic_model_smoke": {
-    "status": "passed",
-    "context_rows": 64,
-    "query_rows": 2,
-    "device": "cuda",
-    "row_predictions_saved": false,
-    "accuracy_claim": false
-  },
   "data_validation": {
-    "status": "hashes_and_loader_passed",
-    "training_rows_2017_2025": 222066,
     "evaluation_rows_2026_jan_oct": 21801,
-    "raw_rows_emitted": false
+    "raw_rows_emitted": false,
+    "status": "hashes_and_loader_passed",
+    "training_rows_2017_2025": 222066
   },
+  "full_portable_2026_benchmark_scored": false,
+  "historical_2024_scores_rerun": true,
+  "historical_model_reproduction": {
+    "clean_checkout_archive_access_guard_passed": true,
+    "model_a": {
+      "bit_identical_predictions": true,
+      "mape_percent": 2.7172832805268072,
+      "mdape_percent": 2.400860096018472,
+      "rows": 89
+    },
+    "seven_specialists": {
+      "bit_identical_predictions": true,
+      "mape_percent": 4.213160854510286,
+      "mdape_percent": 3.275539382040498,
+      "rows": 4000
+    }
+  },
+  "model": "official_pretrained_TabPFN_3.5",
   "synthetic_feature_checks": {
-    "passed": 3,
     "covers": [
       "same-month and future target changes do not change prior-history query features",
       "earlier-month labels contribute to rolling history",
       "unseen query category does not expand training categories"
-    ]
+    ],
+    "passed": 3
   },
-  "full_portable_2026_benchmark_scored": false,
-  "historical_2024_scores_rerun": false,
-  "third_party_reproduction": false
+  "synthetic_model_smoke": {
+    "accuracy_claim": false,
+    "context_rows": 64,
+    "device": "cuda",
+    "query_rows": 2,
+    "row_predictions_saved": false,
+    "status": "passed"
+  },
+  "third_party_reproduction": false,
+  "verification_tests_passed": 6
 }

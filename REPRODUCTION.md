@@ -2,7 +2,7 @@
 
 ## Exact historical model replay
 
-Exact frozen context/query inputs are now included under `data/reproduction_2024/`, with a standalone runner that imports no archive code. See [REPRODUCE_2024.md](REPRODUCE_2024.md). The 89-sale Model A score was regenerated with the same MAPE, MdAPE and prediction SHA-256; the seven-specialist complete rerun is in progress. No saved model predictions are included in replay inputs. The following raw-source dependency notes describe full feature regeneration from source, which is a separate boundary from rerunning inference on exact final model inputs.
+Exact frozen context/query inputs are now included under `data/reproduction_2024/`, with a standalone runner that imports no archive code. See [REPRODUCE_2024.md](REPRODUCE_2024.md). Both complete historical experiments were regenerated with identical MAPE, MdAPE and full prediction SHA-256. The 89-sale replay also passed from a fresh GitHub checkout under an archive-access guard. The executed inference code and input manifests are bound by hashes in each report. No saved model predictions are included in replay inputs. The following raw-source dependency notes describe full feature regeneration from source, which is a separate boundary from rerunning inference on exact final model inputs.
 
 ## Available now
 

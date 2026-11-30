@@ -11,15 +11,17 @@ The 2.7% score describes a selected exploratory cohort. The 4.2% score describes
 
 ## Run TabPFN 3.5
 
-**Historical reproduction:** [`data/reproduction_2024/`](data/reproduction_2024/) contains the exact context/query matrices, category schemas, targets and inversion factors for the 89-sale and 4,000-sale experiments. [`tabpfn4re_hdb.reproduce`](src/tabpfn4re_hdb/reproduce.py) fits official 3.5 on those contexts and regenerates predictions in the original 32-row batches. The 89-sale result has been rerun with bit-identical predictions; the complete 4,000-sale rerun is in progress. These statements concern reproduction of observed experiments, not independent scientific validation. [Instructions and expected outputs](REPRODUCE_2024.md).
+**Historical reproduction:** [`data/reproduction_2024/`](data/reproduction_2024/) contains the exact context/query matrices, category schemas, targets and inversion factors for the 89-sale and 4,000-sale experiments. [`tabpfn4re_hdb.reproduce`](src/tabpfn4re_hdb/reproduce.py) fits official 3.5 on those contexts and regenerates predictions in the original 32-row batches. **Both experiments have been rerun with bit-identical predictions and exactly matching metrics.** The 89-sale replay was also repeated from a fresh GitHub clone with a guard blocking original archive data/source reads; that check passed. See the [regenerated result reports](results/reproduction/) and [clean-checkout receipt](results/reproduction/clean_checkout_verification.json). These statements concern reproduction of observed experiments, not independent scientific validation. [Instructions and expected outputs](REPRODUCE_2024.md).
 
-The standalone package in `src/tabpfn4re_hdb/` loads the included official snapshots, builds strict-prior transaction features, selects training contexts, calls the real official 3.5 checkpoint and writes aggregate evaluation metrics. It has no dependency on the private archive. The snapshots are in [`data/official_2026-11-29/`](data/official_2026-11-29/). Model weights are downloaded separately from Prior Labs and verified by hash.
+### Optional 2026 benchmark
 
-The portable runner evaluates January–October 2026 with a documented, smaller context configuration. It is a new executable benchmark path, **not an exact rerun of the two historical 2024 scores above**. The full portable 3.5 benchmark has not been scored for this repository. [Run instructions](RUNNING.md), [method and limits](REPRODUCTION.md), [locked configuration](protocols/hdb_tabpfn35_2026_benchmark_v2.md).
+The separate 2026 benchmark in `src/tabpfn4re_hdb/runner.py` loads the included official snapshots, builds strict-prior transaction features, selects training contexts, calls the real official 3.5 checkpoint and writes aggregate evaluation metrics. It has no dependency on the private archive. The snapshots are in [`data/official_2026-11-29/`](data/official_2026-11-29/). Model weights are downloaded separately from Prior Labs and verified by hash.
+
+The portable runner evaluates January–October 2026 with a documented, smaller context configuration. It is a new executable benchmark path, **not an exact rerun of the two historical 2024 scores above**. The full portable 3.5 benchmark has not been scored for this repository. [Optional 2026 instructions](RUNNING_2026.md), [method and limits](REPRODUCTION.md), [locked configuration](protocols/hdb_tabpfn35_2026_benchmark_v2.md).
 
 ## Evidence
 
-The result records preserve the original measured metrics, model/checkpoint identity, context settings, feature names, and source artifact hashes. Exact original result files remain in the local research archive. This package was assembled from existing aggregate artifacts, without new model inference or access to property rows. Local prediction paths were omitted.
+The result records preserve the original measured metrics, model/checkpoint identity, context settings, feature names, and source artifact hashes. Exact original result files remain in the local research archive. The original two result records preserve archived measurements; new aggregate reports separately record the actual model re-executions and exact prediction-hash matches. Exact minimized context/query datasets are included for reproduction. Local archive/prediction paths and original identity salts are omitted.
 
 - [PROVENANCE.json](PROVENANCE.json) records the original artifact paths/hashes and the source checkout observed during packaging.
 - [reference_code/](reference_code/) contains byte-identical copies of the two current archive driver scripts. Historical execution against those exact code bytes has not been established.
@@ -32,7 +34,7 @@ Verify the packaged evidence with standard Python; no model or data download is 
 python scripts/verify_results.py
 ```
 
-This verifies stored metrics and file integrity. It does not rerun the model or independently prove the original predictions.
+This quick check validates package integrity and the committed regenerated reports. The two commands in REPRODUCE_2024.md perform new model inference; they are the way to independently check the calculations on your machine.
 
 ## Model and data
 

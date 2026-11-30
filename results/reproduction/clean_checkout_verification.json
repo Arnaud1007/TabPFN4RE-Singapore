@@ -1,0 +1,17 @@
+{
+  "clean_checkout_commit": "843ad86295f258af1c16aeaeb772cd1fd52a1633",
+  "source_loaded_from_clean_checkout": true,
+  "original_archive_access_guard_enabled": true,
+  "original_archive_access_attempts": 0,
+  "exceptions_allowed": [
+    "installed third-party Python runtime/dependencies",
+    "hash-verified official pretrained checkpoint"
+  ],
+  "experiment": "model_a",
+  "status": "reproduced_within_declared_numerical_tolerance",
+  "bit_identical_historical_predictions": true,
+  "mape_percent": 2.7172832805268072,
+  "mdape_percent": 2.400860096018472,
+  "runner_sha256": "147405ba1ee6d5cd9fb3ab77d9bfe4cf6da33a5399048ed58d72874743a8cf33",
+  "independent_third_party_reproduction": false
+}

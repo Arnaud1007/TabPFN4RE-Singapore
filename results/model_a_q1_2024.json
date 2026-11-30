@@ -37,8 +37,7 @@
     "Exploratory selected cohort after outcome exposure; unsuitable for model selection or a general accuracy claim.",
     "Only 89 selected properties, not the whole Singapore or HDB market.",
     "Historical first-publication dates and RPI revisions are not exhaustively reconstructed.",
-    "The original local HDB source authorization conflict is unresolved; no source rows were read for this package.",
-    "Exact re-inference from a clean clone is not provided by this evidence-only package."
+    "Exact replay is from frozen model-ready inputs; rebuilding the entire raw-source feature pipeline is a separate owner-side operation. Reproduction does not establish independent scientific validation."
   ],
   "metrics": {
     "above_counts": {
@@ -73,6 +72,12 @@
   "model_version": "V3_5",
   "new_inference_performed_for_showcase": false,
   "population": "selected 3 ROOM / Model A cohort, January-March 2024",
+  "reproduction": {
+    "bit_identical_historical_predictions": true,
+    "exact_metric_match": true,
+    "model_inference_reexecuted": true,
+    "report": "reproduction/model_a_regenerated.json"
+  },
   "result_id": "model-a-q1-2024-89",
   "schema": "tabpfn4re.showcase.existing-result.v1",
   "seed": 20261020,

@@ -27,7 +27,7 @@ Review the TabPFN 3.5 license before the download; its non-commercial terms also
 python -m tabpfn4re_hdb.reproduce --experiment model_a --checkpoint data/cache/tabpfn-v3.5-20260909.safetensors --output outputs/model_a.json --device cuda
 ```
 
-Historical reference: **2.7172832805268072% MAPE**, **2.400860096018472% MdAPE**, 89 selected Q1 2024 3 ROOM / Model A sales. One 1,000-row global flat-type context, 17 columns, eight effective estimators, seed 20261020, original 32-query batches. The first new local replay regenerated all predictions bit for bit; its aggregate report is [`results/reproduction/model_a_regenerated.json`](results/reproduction/model_a_regenerated.json).
+Historical reference: **2.7172832805268072% MAPE**, **2.400860096018472% MdAPE**, 89 selected Q1 2024 3 ROOM / Model A sales. One 1,000-row global flat-type context, 17 columns, eight effective estimators, seed 20261020, original 32-query batches. New local replay and a repeat from a fresh GitHub checkout regenerated all predictions bit for bit. The [clean-checkout receipt](results/reproduction/clean_checkout_verification.json) records the archive-access guard with zero forbidden accesses. The first aggregate report is [`results/reproduction/model_a_regenerated.json`](results/reproduction/model_a_regenerated.json).
 
 ## Seven-specialist 4,000-sale experiment
 
@@ -38,7 +38,7 @@ python -m tabpfn4re_hdb.reproduce --experiment seven_specialists --checkpoint da
 
 The environment flag reproduces the recorded experimental AMD attention backend. It is not required on NVIDIA/CUDA. For Bash on AMD, prefix the command with `TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1`.
 
-Historical reference: **4.213160854510286% MAPE**, **3.275539382040498% MdAPE**, 4,000 matched 2024 sales. Seven flat-type contexts contain 64, 2,866, 10,000, 10,000, 10,000, 10,000 and 74 rows, respectively. All use eight effective estimators, seed 20261020, the original 15 columns, conservative RPI timing corrections and 32-query batches. The complete new replay is currently being verified; do not treat input validation alone as completed inference.
+Historical reference: **4.213160854510286% MAPE**, **3.275539382040498% MdAPE**, 4,000 matched 2024 sales. Seven flat-type contexts contain 64, 2,866, 10,000, 10,000, 10,000, 10,000 and 74 rows, respectively. All use eight effective estimators, seed 20261020, the original 15 columns, conservative RPI timing corrections and 32-query batches. The complete new replay regenerated all 4,000 predictions bit for bit. Its MAPE and MdAPE equal the historical values exactly; the [new aggregate report](results/reproduction/seven_specialists_regenerated.json) records the input/code/checkpoint hashes, metric differences and matching prediction hash. This complete local rerun took about 3 hours on the recorded AMD machine.
 
 ## What verification means
 
