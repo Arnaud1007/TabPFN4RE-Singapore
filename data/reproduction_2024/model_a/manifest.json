@@ -1,0 +1,95 @@
+{
+  "checkpoint_sha256": "ece4d67eadfea42eb0e610df5189bea60cb7f31073d81e9c7a019b76eacf0be3",
+  "data_description": "Exact model-ready context/query matrices, training labels and evaluation labels; no pretrained weights, credentials, salt, DPAPI files or saved model predictions.",
+  "evaluation_rows": 89,
+  "expected_effective_estimators": 8,
+  "expected_metrics": {
+    "above_counts": {
+      "10": 0,
+      "20": 0,
+      "5": 11
+    },
+    "ape_percentiles": {
+      "100": 9.257774442933808,
+      "50": 2.400860096018472,
+      "75": 4.275384222621158,
+      "90": 5.103033502387456,
+      "95": 6.0101944150756825,
+      "99": 7.437430495475418,
+      "99.9": 9.075740048187981
+    },
+    "mae_sgd": 13204.522919362948,
+    "mape_percent": 2.7172832805268072,
+    "maximum_absolute_error_sgd": 48242.48840357037,
+    "mdape_percent": 2.400860096018472,
+    "r2": 0.9645858559431663,
+    "rmse_sgd": 16785.944403179517,
+    "rows": 89,
+    "wape_percent": 2.7565865665374156,
+    "within_percent": {
+      "10": 100.0,
+      "20": 100.0,
+      "5": 87.64044943820225
+    }
+  },
+  "expected_prediction_sha256": "4ba07661b427c56312df2461ea81bd7adc0703e82563c584dd2d72c68a208c9b",
+  "experiment": "model_a",
+  "experimental_aotriton_required": false,
+  "features": [
+    "town",
+    "building_token",
+    "storey_midpoint",
+    "floor_area_sqm",
+    "flat_model",
+    "lease_commence_year",
+    "building_age_months",
+    "registration_year",
+    "registration_month",
+    "building_easting_km",
+    "building_northing_km",
+    "prior_building_unit_price_median_rpi_normalized",
+    "prior_building_transactions_log1p",
+    "prior_town_type_unit_price_median_rpi_normalized",
+    "prior_town_type_transactions_12m_log1p",
+    "prior_similarity_comparable_unit_price_geomean_k3_rpi_normalized",
+    "local_market_condition_score"
+  ],
+  "files_sha256": {
+    "flat_type_2.npz": "c863581872baa122e9b3d0a009e6495a8fceee9937d4c357c076412aab3a558b",
+    "flat_type_2.schema.json": "0d6f83d89cc77238bc5552cebac4a15cb6203304cc50c3e2f96dd164dca0932f"
+  },
+  "fit_mode": "low_memory",
+  "n_estimators": "auto",
+  "partitions": [
+    {
+      "categorical_feature_indices": [
+        0,
+        1,
+        4
+      ],
+      "context_rows": 1000,
+      "file": "flat_type_2.npz",
+      "flat_type": 2,
+      "query_rows": 89,
+      "schema": "flat_type_2.schema.json"
+    }
+  ],
+  "prediction_batch_rows": 32,
+  "quarantined_oct16_input_accessed": false,
+  "schema": "tabpfn4re.exact-historical-inputs.v1",
+  "seed": 20261020,
+  "source_module_sha256": {
+    "scripts/audit_singapore_hdb_onemap_geocode_linkage.py": "602a4fa238247333dc8b5b88b47335af61d31b43e3fa6bc7aad7e6c9f7fa2ff8",
+    "scripts/run_singapore_hdb_screen.py": "166a90c915f02f4598acbc916550d91acaccb5cad91e6a880474ca1273e411e4",
+    "scripts/run_singapore_hdb_tabpfn_ablation.py": "223eb26ec7b8556c63f7ebc571bce57a4c0f52eda7005567808a11eb4932640c",
+    "scripts/run_singapore_hdb_tabpfn_historical_features.py": "80978cb9339a2e6ea15746dbaad1823aeac98c6199c12712874a3ab1951ec93b",
+    "scripts/run_singapore_hdb_tabpfn_rpi_normalized_price_features.py": "32090c792e868a4a86458d5112c10df7413da5418978770a39b7e87ca372107f",
+    "scripts/run_singapore_hdb_tabpfn_rpi_normalized_similarity_comparable.py": "a1b648c5bc19fc1cb56c1d11386f9bf3e500d2635cefdb66c80b95a9704000be",
+    "scripts/run_singapore_hdb_tabpfn_rpi_similarity_geocoordinates.py": "6d840a44de4d1ea2810957ca37f15ad27e72e92e0b189a9a254937fc8aadccfa",
+    "src/tabular_fm_housing_poc/model.py": "afc4722ec511bf380ab701b4ac9d3f3dd98079920656539ca6d9079b975bd498"
+  },
+  "source_projection_sha256": "be8ac4afd695301567aa535189e4ca894ac5532430294c0707472b9923aaf9ca",
+  "source_reconciliation": "The blocked 16 October acquisition and the approved 20 October research acquisition are distinct paths and snapshots; only the separately approved 20 October source is used.",
+  "source_result_sha256": "da451e289855e21bd3d07082a38f74ef33c83b7a1f55649c68feedcd84543ec4",
+  "source_snapshot_sha256": "554ef5e19d3df2b27137f7093c41ebc207774a536e1a34abdbd8f79b5bb036ba"
+}

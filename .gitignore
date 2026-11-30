@@ -21,3 +21,10 @@ private/
 *.dpapi
 *.salt
 *.predictions.csv
+!data/reproduction_2024/
+!data/reproduction_2024/**/
+!data/reproduction_2024/**/*.json
+!data/reproduction_2024/**/*.npz
+!data/reproduction_2024/README.md
+*.egg-info/
+build/

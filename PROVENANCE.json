@@ -26,7 +26,7 @@
   ],
   "historical_result_predictions_regenerated": false,
   "synthetic_smoke_inference_performed": true,
-  "packaged_at_utc": "2026-11-30T18:11:57.495845+00:00",
+  "packaged_at_utc": "2026-11-30T19:11:57.495845+01:00",
   "historical_raw_data_or_weights_distributed": false,
   "fresh_official_snapshots_included": "data/official_2026-11-29; separate from historical result inputs",
   "repository_visibility": "private",
@@ -38,5 +38,12 @@
   "schema": "tabpfn4re.two-existing-results-with-portable-runner.v2",
   "source_branch_observed": "milestone/u1",
   "source_head_observed": "b47845ab98b38aa3b7004e26c972ff9393a33eea",
-  "standalone_exact_historical_model_reproduction_available": false
+  "standalone_exact_historical_model_reproduction_available": true,
+  "exact_historical_model_inputs_included": true,
+  "historical_input_location": "data/reproduction_2024",
+  "historical_input_source_reconciliation": "Separate Oct20 approved research snapshot verified against acquisition/projection hashes; quarantined Oct16 input not accessed",
+  "historical_reproduction_validation": {
+    "model_a": "89 predictions regenerated bit-identically, exact original MAPE and MdAPE",
+    "seven_specialists": "full 4000-row regeneration in progress"
+  }
 }

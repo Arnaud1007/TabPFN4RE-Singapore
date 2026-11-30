@@ -1,5 +1,7 @@
 # Running TabPFN 3.5
 
+**To reproduce the 2.7% and 4.2% historical scores, use [REPRODUCE_2024.md](REPRODUCE_2024.md).** The remaining instructions on this page describe the separate optional 2026 benchmark; those November CSVs are not the historical replay inputs.
+
 The repository includes a complete portable inference/evaluation path and the official data snapshot it uses. The two archived 2024 scores remain separate evidence. A new execution of the portable runner is a 2026 benchmark, not a reconstruction of those exact 2024 scores.
 
 ## Install

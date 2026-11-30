@@ -1,6 +1,6 @@
 # TabPFN4RE — Singapore HDB research results
 
-Singapore HDB research using **official pretrained TabPFN 3.5**: two archived experiments, a portable runner, and complete official HDB/RPI snapshots. See **[RUNNING.md](RUNNING.md)** for installation, model download and execution commands.
+Singapore HDB research using **official pretrained TabPFN 3.5**. The repository includes exact frozen model inputs and a standalone inference runner for the two historical experiments. Start with **[REPRODUCE_2024.md](REPRODUCE_2024.md)** to regenerate the two scores; no private archive or Windows-protected intermediates are needed.
 
 | Experiment | Evaluation population | MAPE | MdAPE |
 | --- | --- | ---: | ---: |
@@ -10,6 +10,8 @@ Singapore HDB research using **official pretrained TabPFN 3.5**: two archived ex
 The 2.7% score describes a selected exploratory cohort. The 4.2% score describes the larger retrospective development experiment after conservative RPI timing corrections. These populations differ, so the figures should not be ranked as a direct comparison. Both are development evidence; neither is a new independent final test or a claim of accuracy across the whole Singapore market.
 
 ## Run TabPFN 3.5
+
+**Historical reproduction:** [`data/reproduction_2024/`](data/reproduction_2024/) contains the exact context/query matrices, category schemas, targets and inversion factors for the 89-sale and 4,000-sale experiments. [`tabpfn4re_hdb.reproduce`](src/tabpfn4re_hdb/reproduce.py) fits official 3.5 on those contexts and regenerates predictions in the original 32-row batches. The 89-sale result has been rerun with bit-identical predictions; the complete 4,000-sale rerun is in progress. These statements concern reproduction of observed experiments, not independent scientific validation. [Instructions and expected outputs](REPRODUCE_2024.md).
 
 The standalone package in `src/tabpfn4re_hdb/` loads the included official snapshots, builds strict-prior transaction features, selects training contexts, calls the real official 3.5 checkpoint and writes aggregate evaluation metrics. It has no dependency on the private archive. The snapshots are in [`data/official_2026-11-29/`](data/official_2026-11-29/). Model weights are downloaded separately from Prior Labs and verified by hash.
 
@@ -21,7 +23,7 @@ The result records preserve the original measured metrics, model/checkpoint iden
 
 - [PROVENANCE.json](PROVENANCE.json) records the original artifact paths/hashes and the source checkout observed during packaging.
 - [reference_code/](reference_code/) contains byte-identical copies of the two current archive driver scripts. Historical execution against those exact code bytes has not been established.
-- [REPRODUCTION.md](REPRODUCTION.md) records what can be verified now and what a model rerun still needs.
+- [REPRODUCE_2024.md](REPRODUCE_2024.md) gives the two historical inference commands. [REPRODUCTION.md](REPRODUCTION.md) distinguishes frozen-input replay from rebuilding features from raw sources.
 - [MANIFEST.sha256.json](MANIFEST.sha256.json) records checksums for the files in this package.
 
 Verify the packaged evidence with standard Python; no model or data download is needed:
@@ -36,7 +38,7 @@ This verifies stored metrics and file integrity. It does not rerun the model or 
 
 The shared official checkpoint SHA-256 is `ece4d67eadfea42eb0e610df5189bea60cb7f31073d81e9c7a019b76eacf0be3`. The 89-sale experiment used a 1,000-row global flat-type context. The seven-specialist result used up to 10,000 context rows per type (43,004 actual rows across the seven specialists), with eight estimators and seed 20261020. No foundation weights were updated.
 
-The exact historical source/projections behind the archived scores, geocodes, individual predictions and checkpoint weights remain outside this package. The previously identified conflict over authorization of that old local HDB source remains unresolved. The included CSVs are fresh official 29 November snapshots acquired separately; their source receipt and attribution are included. They are shared under the source licence's conditions and do not resolve the older source conflict or grant commercial model/output rights.
+The exact model-ready inputs behind the archived scores are included for private reproduction. The source reconciliation in [the input documentation](data/reproduction_2024/README.md) distinguishes the quarantined 16 October CSV from the separately acquired and approved 20 October research source used by the experiments. The quarantined source remains untouched. Original raw/protected layers, identity salts and pretrained weights are not bundled. The separate November CSVs belong to the optional 2026 benchmark and are not substituted for the historical inputs. Source licence and model/output-use conditions remain applicable.
 
 Source: Housing & Development Board through data.gov.sg, [HDB resale registrations](https://data.gov.sg/datasets/d_8b84c4ee58e3cfc0ece0d773c8ca6abc/view) and [quarterly HDB Resale Price Index](https://data.gov.sg/datasets/d_14f63e595975691e7c24a27ae4c07c79/view), under the [Singapore Open Data Licence](https://developers.data.gov.sg/open-data-licence), subject to its attribution and reserved-rights conditions. Dataset links identify the source, not an exact recreation of the historical snapshot.
 

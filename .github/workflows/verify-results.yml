@@ -27,3 +27,5 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Validate bundled official data
         run: python -m tabpfn4re_hdb.check_data
+      - name: Validate exact historical replay inputs
+        run: python scripts/verify_historical_inputs.py
