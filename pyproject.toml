@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tabpfn4re-hdb-showcase35"
+version = "0.1.0"
+description = "Aggregate-only TabPFN 3.5 evaluation on Singapore HDB resale data"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "numpy==2.4.6",
+  "pandas==3.0.6",
+  "tabpfn==9.2.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

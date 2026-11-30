@@ -1,0 +1,29 @@
+{
+  "model": "official_pretrained_TabPFN_3.5",
+  "checkpoint_sha256": "ece4d67eadfea42eb0e610df5189bea60cb7f31073d81e9c7a019b76eacf0be3",
+  "synthetic_model_smoke": {
+    "status": "passed",
+    "context_rows": 64,
+    "query_rows": 2,
+    "device": "cuda",
+    "row_predictions_saved": false,
+    "accuracy_claim": false
+  },
+  "data_validation": {
+    "status": "hashes_and_loader_passed",
+    "training_rows_2017_2025": 222066,
+    "evaluation_rows_2026_jan_oct": 21801,
+    "raw_rows_emitted": false
+  },
+  "synthetic_feature_checks": {
+    "passed": 3,
+    "covers": [
+      "same-month and future target changes do not change prior-history query features",
+      "earlier-month labels contribute to rolling history",
+      "unseen query category does not expand training categories"
+    ]
+  },
+  "full_portable_2026_benchmark_scored": false,
+  "historical_2024_scores_rerun": false,
+  "third_party_reproduction": false
+}

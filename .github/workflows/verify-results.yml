@@ -11,6 +11,9 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,3 +21,9 @@ jobs:
           python-version: '3.11'
       - name: Check package integrity and stored metrics
         run: python scripts/verify_results.py
+      - name: Install data-check dependencies
+        run: python -m pip install numpy==2.4.6 pandas==3.0.6
+      - name: Check strict-prior features and category fitting
+        run: python -m unittest discover -s tests -v
+      - name: Validate bundled official data
+        run: python -m tabpfn4re_hdb.check_data

@@ -1,0 +1,76 @@
+{
+  "bootstrap": {
+    "repetitions": 2000,
+    "seed": 10262567324994782447,
+    "unit": "building"
+  },
+  "checkpoint_interval_batches": 16,
+  "checkpoint_revision": "06bf2ba35c80a92a3b9abb436b99cf49e7a0365e",
+  "checkpoint_sha256": "ece4d67eadfea42eb0e610df5189bea60cb7f31073d81e9c7a019b76eacf0be3",
+  "code_sha256": {
+    "src/tabpfn4re_hdb/download_data.py": "91f1c08b4b1e4ba16840bfdea94c1956e2aefce6ea4f96fd3d2cf3e1868640a0",
+    "src/tabpfn4re_hdb/context.py": "c5e7aa2b463124b0cb4d45c795a694e7a414e4a44f98194248cbc5f6c5764752",
+    "src/tabpfn4re_hdb/historical_features.py": "b63263c8e6f61e44f5f9edac7e24fd9124e9a8f487f7dd6c2e7f2c5a662b6253",
+    "src/tabpfn4re_hdb/runner.py": "77de4810d032195567d4c6b964f7fcbc68a54c82ab78a5d3cbdf06d2f17bd4c3",
+    "src/tabpfn4re_hdb/metrics.py": "e11c4e8b464970a6d9c04d9fdd990dc848edcecd6fdd9feee7cd2f0f421d441d",
+    "src/tabpfn4re_hdb/model.py": "1250ac181d9583b50f71a572e7409086079db448d0bf5f59eca7aa7e1f1f3112",
+    "src/tabpfn4re_hdb/download_model.py": "62bad69a87428c20eaa575d01dd20f6fdaf3bf260208ee9590cba20c1d2520ef",
+    "pyproject.toml": "914ee360b118a56df8372ebfc9d2d07ab052333258ff944b9d523ff5c2149cf1",
+    "src/tabpfn4re_hdb/input_data.py": "a4d8ef752fd39ddfd2a2360c06a540ab8ba13ef4fadb05a329ad9389a50f503e",
+    "src/tabpfn4re_hdb/__init__.py": "8489ba7ab0f949661f567305f76b395f0fde1877b9eae4d8b0f860354197b21e"
+  },
+  "comparator": "prior same-town and flat-type nearest-size comparable-sales median with frozen fallback ladder",
+  "context_rows_per_type": 500,
+  "context_sampling": "target-free feature-token groups, balanced round-robin across town and registration year",
+  "dataset_ids": {
+    "hdb_resale": "d_8b84c4ee58e3cfc0ece0d773c8ca6abc",
+    "hdb_rpi": "d_14f63e595975691e7c24a27ae4c07c79"
+  },
+  "evaluation_period": "2026-01:2026-10",
+  "evaluation_strategy": "rolling monthly predictions; earlier 2026 labels may enter later strict-prior features; model contexts frozen to 2017-2025",
+  "features": [
+    "town",
+    "building_token",
+    "storey_midpoint",
+    "floor_area_sqm",
+    "flat_model",
+    "lease_commence_year",
+    "building_age_months",
+    "registration_year",
+    "registration_month",
+    "prior_building_unit_price_median_sgd_sqm",
+    "prior_building_transactions_log1p",
+    "prior_town_type_unit_price_median_sgd_sqm",
+    "prior_town_type_transactions_12m_log1p",
+    "prior_town_type_unit_price_log_momentum_12m",
+    "prior_size_adjusted_comparable_price_sgd",
+    "local_market_condition_score"
+  ],
+  "fit_mode": "fit_with_cache",
+  "keep_cache_on_device": false,
+  "kv_cache_precision": "auto",
+  "memory_saving_mode": true,
+  "model": "Prior-Labs/tabpfn_3_5",
+  "n_estimators": 4,
+  "prediction_batch_rows": 64,
+  "primary_metrics": [
+    "MAPE",
+    "MdAPE"
+  ],
+  "protocol_id": "hdb-tabpfn35-2026-benchmark-v2",
+  "protocol_markdown_sha256": "6443dcd89cfe108baaa18ff8a991f624f606cb3befd276f3e20527c6222b4b85",
+  "recovery_state": "atomic_local_prediction_checkpoints_every_16_batches_in_protocol_specific_directory; ignored_by_git; never_distribute",
+  "schema": "tabpfn4re.hdb-benchmark-protocol.v2",
+  "seed": 20261129,
+  "training_years": [
+    2017,
+    2025
+  ],
+  "hdb_snapshot_sha256": "650d198a387a22eab7b57dba262daf37e0716efb41a1103c5f6d44b0a1abdc96",
+  "rpi_snapshot_sha256": "c5ce350679007db8d2996212994aa01d0d6498ef38871ea13a34e4788cc1789e",
+  "model_license_sha256": "9570fdd687bb76ed45499412ad57d6ba949848e6d731f1242572bb57f2f73ae1",
+  "evaluation_designation": "retrospective_benchmark_on_previously_examined_2026_cohort",
+  "independent_unseen_test_claim": false,
+  "status": "frozen_configuration_pending_scope_confirmation_and_training_only_hardware_pilot",
+  "frozen_at_utc": "2026-11-30T12:52:25.6780447+00:00"
+}

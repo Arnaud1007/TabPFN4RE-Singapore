@@ -24,14 +24,19 @@
       "package_relative_path": "protocols/singapore_hdb_rpi_minimal_q1_global_20261023.md"
     }
   ],
-  "new_inference_performed": false,
+  "historical_result_predictions_regenerated": false,
+  "synthetic_smoke_inference_performed": true,
   "packaged_at_utc": "2026-11-30T18:11:57.495845+00:00",
-  "raw_data_or_weights_distributed": false,
-  "raw_rows_read_for_packaging": false,
+  "historical_raw_data_or_weights_distributed": false,
+  "fresh_official_snapshots_included": "data/official_2026-11-29; separate from historical result inputs",
+  "repository_visibility": "private",
+  "portable_2026_runner_included": true,
+  "historical_raw_rows_read_for_packaging": false,
+  "fresh_official_snapshot_hashes_and_loader_validated": true,
   "reference_code_is_current_archive_snapshot_not_a_verified_historical_code_lock": true,
   "result_records_are_allowlisted_projections_of_original_aggregates": true,
-  "schema": "tabpfn4re.two-existing-results-package.v1",
+  "schema": "tabpfn4re.two-existing-results-with-portable-runner.v2",
   "source_branch_observed": "milestone/u1",
   "source_head_observed": "b47845ab98b38aa3b7004e26c972ff9393a33eea",
-  "standalone_model_reproduction_available": false
+  "standalone_exact_historical_model_reproduction_available": false
 }

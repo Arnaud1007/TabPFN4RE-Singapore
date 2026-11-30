@@ -12,7 +12,11 @@ Run `python scripts/verify_results.py` to check package file hashes, both exact 
 
 The original driver scripts depend on other archive modules, exact split/projection receipts, protected Windows prediction files, and historical parent artifacts. They are included for inspection in `reference_code/`, not as standalone entry points in this small package. A future portable runner must reconstruct those exact dependencies and demonstrate that it reproduces the predictions before it can be claimed to reproduce these scores.
 
-The old local source authorization conflict remains unresolved. The clean 29 November snapshot used for the separate v2 experiment is a different vintage and cannot silently replace the original input while retaining these scores. Authorized source access, a matching source/split manifest, the Model A geocode linkage and compatible model licensing would be needed for exact re-inference. No raw source, geocode table, private projection, row predictions or model weights are included.
+The old local source authorization conflict remains unresolved. The separately acquired official 29 November snapshots are now included for the portable runner, with attribution and hashes. They are a different vintage and cannot silently replace the historical input while retaining these scores. Authorized source access, a matching source/split manifest, the Model A geocode linkage and compatible model licensing would be needed for exact historical re-inference. The historical raw source, geocode table, private projection, row predictions and model weights are not included.
+
+## Portable execution
+
+`src/tabpfn4re_hdb/` is a standalone implementation with a loader, context selector, strict-prior history features, official 3.5 model adapter, metrics, source/model download scripts and benchmark runner. [RUNNING.md](RUNNING.md) gives complete setup and commands. The included 29 November data vintage is locked by hash. Training contexts use 2017–2025; queries cover January–October 2026. Four estimators and 500 context rows per type differ from the original 2024 settings, so this is a distinct executable benchmark rather than an exact reproduction of the displayed scores. The full portable benchmark has not been scored.
 
 ## Interpretation
 

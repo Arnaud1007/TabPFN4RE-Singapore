@@ -3,7 +3,15 @@ __pycache__/
 .venv/
 .env
 .env.*
-data/
+data/*
+!data/official_2026-11-29/
+data/official_2026-11-29/*
+!data/official_2026-11-29/hdb_resale_snapshot.csv
+!data/official_2026-11-29/hdb_rpi_snapshot.csv
+!data/official_2026-11-29/download_manifest.json
+!data/official_2026-11-29/README.md
+outputs/
+results/.partial/
 private/
 *.safetensors
 *.ckpt

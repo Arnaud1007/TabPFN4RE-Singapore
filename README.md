@@ -1,6 +1,6 @@
 # TabPFN4RE — Singapore HDB research results
 
-Two existing Singapore HDB experiments using **official pretrained TabPFN 3.5**, with aggregate result records and original driver scripts.
+Singapore HDB research using **official pretrained TabPFN 3.5**: two archived experiments, a portable runner, and complete official HDB/RPI snapshots. See **[RUNNING.md](RUNNING.md)** for installation, model download and execution commands.
 
 | Experiment | Evaluation population | MAPE | MdAPE |
 | --- | --- | ---: | ---: |
@@ -8,6 +8,12 @@ Two existing Singapore HDB experiments using **official pretrained TabPFN 3.5**,
 | [Seven flat-type specialists / 2024](results/seven_specialists_2024.json) | Matched 4,000-sale development screen | **4.213161%** | 3.275539% |
 
 The 2.7% score describes a selected exploratory cohort. The 4.2% score describes the larger retrospective development experiment after conservative RPI timing corrections. These populations differ, so the figures should not be ranked as a direct comparison. Both are development evidence; neither is a new independent final test or a claim of accuracy across the whole Singapore market.
+
+## Run TabPFN 3.5
+
+The standalone package in `src/tabpfn4re_hdb/` loads the included official snapshots, builds strict-prior transaction features, selects training contexts, calls the real official 3.5 checkpoint and writes aggregate evaluation metrics. It has no dependency on the private archive. The snapshots are in [`data/official_2026-11-29/`](data/official_2026-11-29/). Model weights are downloaded separately from Prior Labs and verified by hash.
+
+The portable runner evaluates January–October 2026 with a documented, smaller context configuration. It is a new executable benchmark path, **not an exact rerun of the two historical 2024 scores above**. The full portable 3.5 benchmark has not been scored for this repository. [Run instructions](RUNNING.md), [method and limits](REPRODUCTION.md), [locked configuration](protocols/hdb_tabpfn35_2026_benchmark_v2.md).
 
 ## Evidence
 
@@ -30,8 +36,8 @@ This verifies stored metrics and file integrity. It does not rerun the model or 
 
 The shared official checkpoint SHA-256 is `ece4d67eadfea42eb0e610df5189bea60cb7f31073d81e9c7a019b76eacf0be3`. The 89-sale experiment used a 1,000-row global flat-type context. The seven-specialist result used up to 10,000 context rows per type (43,004 actual rows across the seven specialists), with eight estimators and seed 20261020. No foundation weights were updated.
 
-The exact source data, private projections, geocodes, individual predictions and checkpoint weights are kept outside this package. The previously identified conflict over authorization of the old local HDB source remains unresolved, so no raw dataset redistribution or commercial-use clearance is claimed.
+The exact historical source/projections behind the archived scores, geocodes, individual predictions and checkpoint weights remain outside this package. The previously identified conflict over authorization of that old local HDB source remains unresolved. The included CSVs are fresh official 29 November snapshots acquired separately; their source receipt and attribution are included. They are shared under the source licence's conditions and do not resolve the older source conflict or grant commercial model/output rights.
 
 Source: Housing & Development Board through data.gov.sg, [HDB resale registrations](https://data.gov.sg/datasets/d_8b84c4ee58e3cfc0ece0d773c8ca6abc/view) and [quarterly HDB Resale Price Index](https://data.gov.sg/datasets/d_14f63e595975691e7c24a27ae4c07c79/view), under the [Singapore Open Data Licence](https://developers.data.gov.sg/open-data-licence), subject to its attribution and reserved-rights conditions. Dataset links identify the source, not an exact recreation of the historical snapshot.
 
-The model and outputs are subject to the [TabPFN 3.5 license](notices/TABPFN35-LICENSE.txt), which limits commercial use. The TABPFN-3.5 Model is licensed by Prior Labs GmbH under the TABPFN-3.5 Non-Commercial License. Copyright © Prior Labs GmbH 2026. The included upstream license contains the full attribution and disclaimer terms. This repository presents personal research for review and grants no commercial model or output rights. No project code license has been selected; publication alone does not grant a license to reuse the project code.
+The model and outputs are subject to the [TabPFN 3.5 license](notices/TABPFN35-LICENSE.txt), which limits commercial use. The TABPFN-3.5 Model is licensed by Prior Labs GmbH under the TABPFN-3.5 Non-Commercial License. Copyright © Prior Labs GmbH 2026. The included upstream license contains the full attribution and disclaimer terms. This private repository presents personal research for review and grants no commercial model or output rights. No project code license has been selected; repository access alone does not grant a license to reuse the project code.

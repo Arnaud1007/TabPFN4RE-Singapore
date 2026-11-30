@@ -1,0 +1,16 @@
+{
+  "python": "3.11.16",
+  "platform": "Windows",
+  "gpu": "AMD Radeon 860M",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "tabpfn": "9.2.0",
+    "torch": "2.14.0+rocm10.1.0",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "huggingface-hub": "1.31.0",
+    "safetensors": "0.8.0"
+  },
+  "note": "Observed local environment; select a PyTorch build for your hardware. No environment paths or credentials are recorded."
+}

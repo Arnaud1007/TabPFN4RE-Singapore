@@ -1,0 +1,17 @@
+{
+  "files": {
+    "hdb_resale_snapshot.csv": {
+      "bytes": "24323907",
+      "dataset_id": "d_8b84c4ee58e3cfc0ece0d773c8ca6abc",
+      "sha256": "650d198a387a22eab7b57dba262daf37e0716efb41a1103c5f6d44b0a1abdc96"
+    },
+    "hdb_rpi_snapshot.csv": {
+      "bytes": "1969",
+      "dataset_id": "d_14f63e595975691e7c24a27ae4c07c79",
+      "sha256": "c5ce350679007db8d2996212994aa01d0d6498ef38871ea13a34e4788cc1789e"
+    }
+  },
+  "licence_url": "https://developers.data.gov.sg/open-data-licence",
+  "retrieved_at_utc": "2026-11-29T17:44:03.918127+00:00",
+  "source": "official data.gov.sg dataset download API"
+}
