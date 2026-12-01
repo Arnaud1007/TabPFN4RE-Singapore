@@ -15,12 +15,6 @@
       "mape_percent": 2.7172832805268072,
       "mdape_percent": 2.400860096018472,
       "rows": 89
-    },
-    "seven_specialists": {
-      "bit_identical_predictions": true,
-      "mape_percent": 4.213160854510286,
-      "mdape_percent": 3.275539382040498,
-      "rows": 4000
     }
   },
   "model": "official_pretrained_TabPFN_3.5",

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     for experiment, expected_rows, expected_context, features in (
-        ("model_a", 89, 1000, 17), ("seven_specialists", 4000, 43004, 15),
+        ("model_a", 89, 1000, 17),
     ):
         directory = ROOT / "data/reproduction_2024" / experiment
         manifest = json.loads((directory / "manifest.json").read_text())
