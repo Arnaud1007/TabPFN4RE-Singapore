@@ -1,0 +1,62 @@
+{
+  "query": {
+    "categories": {
+      "building_token": [
+        "3fcbd1f7f6e7c583a7c08fa1c224bb99"
+      ],
+      "flat_model": [
+        "Improved"
+      ],
+      "town": [
+        "BUKIT MERAH"
+      ]
+    },
+    "columns": [
+      "town",
+      "building_token",
+      "storey_midpoint",
+      "floor_area_sqm",
+      "flat_model",
+      "lease_commence_year",
+      "building_age_months",
+      "registration_year",
+      "registration_month",
+      "prior_building_unit_price_median_rpi_normalized",
+      "prior_building_transactions_log1p",
+      "prior_town_type_unit_price_median_rpi_normalized",
+      "prior_town_type_transactions_12m_log1p",
+      "prior_size_comparable_unit_price_median_rpi_normalized",
+      "local_market_condition_score"
+    ]
+  },
+  "training": {
+    "categories": {
+      "building_token": [
+        "3fcbd1f7f6e7c583a7c08fa1c224bb99"
+      ],
+      "flat_model": [
+        "Improved"
+      ],
+      "town": [
+        "BUKIT MERAH"
+      ]
+    },
+    "columns": [
+      "town",
+      "building_token",
+      "storey_midpoint",
+      "floor_area_sqm",
+      "flat_model",
+      "lease_commence_year",
+      "building_age_months",
+      "registration_year",
+      "registration_month",
+      "prior_building_unit_price_median_rpi_normalized",
+      "prior_building_transactions_log1p",
+      "prior_town_type_unit_price_median_rpi_normalized",
+      "prior_town_type_transactions_12m_log1p",
+      "prior_size_comparable_unit_price_median_rpi_normalized",
+      "local_market_condition_score"
+    ]
+  }
+}

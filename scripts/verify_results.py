@@ -1,4 +1,4 @@
-"""Verify the stored Model A result package; this does not rerun TabPFN."""
+"""Verify the stored two-result package; this does not rerun TabPFN."""
 
 import hashlib
 import json
@@ -19,6 +19,7 @@ def main():
             raise ValueError(f"file checksum differs: {relative}")
     for name, rows, mape in (
         ("model_a_q1_2024.json", 89, 2.7172832805268072),
+        ("seven_specialists_2024.json", 4000, 4.213160854510286),
     ):
         result = json.loads((ROOT / "results" / name).read_text(encoding="utf-8"))
         if result["evaluation_rows"] != rows or result["metrics"]["rows"] != rows:
@@ -36,6 +37,7 @@ def main():
         print(f"{result['result_id']}: {mape:.6f}% MAPE, {rows:,} rows, TabPFN 3.5")
     for archived_name, regenerated_name, experiment in (
         ("model_a_q1_2024.json", "model_a_regenerated.json", "model_a"),
+        ("seven_specialists_2024.json", "seven_specialists_regenerated.json", "seven_specialists"),
     ):
         archived = json.loads((ROOT / "results" / archived_name).read_text())
         regenerated = json.loads((ROOT / "results/reproduction" / regenerated_name).read_text())
@@ -55,8 +57,8 @@ def main():
     clean = json.loads((ROOT / "results/reproduction/clean_checkout_verification.json").read_text())
     if not clean["source_loaded_from_clean_checkout"] or not clean["original_archive_access_guard_enabled"] or clean["original_archive_access_attempts"] != 0:
         raise ValueError("clean-checkout source/data isolation verification failed")
-    print(f"Verified {len(manifest['files'])} package checksums, the Model A result and its exact regenerated report.")
-    print("This command checks the committed evidence; use the Model A inference command to run inference again.")
+    print(f"Verified {len(manifest['files'])} package checksums, both historical records and their exact regenerated reports.")
+    print("This command checks the committed evidence; use the two reproduction commands to run inference again.")
     return 0
 
 

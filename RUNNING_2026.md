@@ -1,6 +1,6 @@
 # Running TabPFN 3.5
 
-The repository includes a complete portable inference/evaluation path and the official data snapshot it uses. The documented Model A 2024 result remains separate evidence. A new execution of the portable runner is a 2026 benchmark, not a reconstruction of that result.
+The repository includes a complete portable inference/evaluation path and the official data snapshot it uses. The two archived 2024 scores remain separate evidence. A new execution of the portable runner is a 2026 benchmark, not a reconstruction of those exact 2024 scores.
 
 ## Install
 

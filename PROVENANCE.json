@@ -9,8 +9,9 @@
   "historical_input_source_reconciliation": "Separate Oct20 approved research snapshot verified against acquisition/projection hashes; quarantined Oct16 input not accessed",
   "historical_raw_data_or_weights_distributed": false,
   "historical_reproduction_validation": {
-    "clean_checkout": "Model A inference and its input/test suite verified from a fresh GitHub clone; guard blocked original archive data/source access; zero forbidden accesses",
-    "model_a": "All 89 predictions regenerated bit-identically; exact MAPE and MdAPE match"
+    "clean_checkout": "Model A inference and both input/test suites verified from a fresh GitHub clone; guard blocked original archive data/source access; zero forbidden accesses",
+    "model_a": "All 89 predictions regenerated bit-identically; exact MAPE and MdAPE match",
+    "seven_specialists": "All 4000 predictions regenerated bit-identically; exact MAPE and MdAPE match"
   },
   "historical_reproduction_verified_at_utc": "2026-11-30T21:36:30.050069+00:00",
   "historical_result_predictions_regenerated": true,
@@ -23,6 +24,13 @@
       "package_relative_path": "reference_code/run_singapore_hdb_model_a_rpi_minimal_q1_global_20261023.py"
     },
     {
+      "archive_relative_path": "scripts/run_singapore_hdb_pit_c10000_20261027.py",
+      "archive_sha256": "781d4d5fc36e0036fe8d2e5abd7fc43a5477027bd463741425d9bf4a8ebc753d",
+      "copy_sha256": "781d4d5fc36e0036fe8d2e5abd7fc43a5477027bd463741425d9bf4a8ebc753d",
+      "historical_run_code_identity_verified": false,
+      "package_relative_path": "reference_code/run_singapore_hdb_pit_c10000_20261027.py"
+    },
+    {
       "archive_relative_path": "experiments/singapore_hdb_rpi_minimal_q1_global_20261023.md",
       "archive_sha256": "7291aa288dbcbc0a203a0eb68e17a16fb0226f4d0e3e81b18725b338ccc58a74",
       "copy_sha256": "7291aa288dbcbc0a203a0eb68e17a16fb0226f4d0e3e81b18725b338ccc58a74",
@@ -32,14 +40,14 @@
   ],
   "packaged_at_utc": "2026-11-30T19:11:57.495845+01:00",
   "portable_2026_runner_included": true,
-  "publication_authorization": "Original package publication requested by the owner on 2026-11-30; current package scoped to Model A at the owner's request on 2026-12-01.",
+  "publication_authorization": "User explicitly requested GitHub publication of this two-result research package on 2026-11-30.",
   "quarantined_oct16_input_accessed": false,
   "reference_code_is_current_archive_snapshot_not_a_verified_historical_code_lock": true,
+  "repository_visibility": "private",
   "result_records_are_allowlisted_projections_of_original_aggregates": true,
-  "schema": "tabpfn4re.model-a-with-portable-runner.v3",
+  "schema": "tabpfn4re.two-existing-results-with-portable-runner.v2",
   "source_branch_observed": "milestone/u1",
   "source_head_observed": "b47845ab98b38aa3b7004e26c972ff9393a33eea",
   "standalone_exact_historical_model_reproduction_available": true,
-  "synthetic_smoke_inference_performed": true,
-  "repository_visibility_at_original_packaging": "private"
+  "synthetic_smoke_inference_performed": true
 }

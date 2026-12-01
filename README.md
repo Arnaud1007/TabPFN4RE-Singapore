@@ -6,22 +6,22 @@ My main question is how much the predictions can improve by changing the feature
 
 ## Results so far
 
-| Experiment | Transactions | MAPE | MdAPE |
+| Experiment | HDB resale transactions | MAPE | MdAPE |
 | --- | ---: | ---: | ---: |
+| [Seven flat-type specialists — 2024](results/seven_specialists_2024.json) | 4,000 | **4.213%** | **3.276%** |
 | [Model A — Q1 2024](results/model_a_q1_2024.json) | 89 | **2.717%** | **2.401%** |
 
-This result is from a selected exploratory cohort of 3-room Model A flats. It is not an independent final test or an estimate of accuracy across the entire Singapore market.
+The larger experiment covers 4,000 matched HDB resale transactions and uses conservative timing corrections for the HDB Resale Price Index (RPI). The Model A result is from a selected cohort of 89 three-room Model A flat sales.
 
-### Earlier experiment
-
-In an earlier TabPFN experiment, I recorded **3.390% MAPE on 2,442 properties**. The original experiment report, code, inputs, exact TabPFN version and configuration are not included in this repository yet. The runnable experiment and verification reports below cover Model A only.
+These are different populations, so the two scores aren't a head-to-head comparison. Both are development results, not independent final tests or estimates of accuracy across the entire Singapore market.
 
 ## My approach
 
 I use previous transactions to build features describing the property, its location and the local market. The context supplied to TabPFN is where I've been experimenting with specialization.
 
 - Model A uses 17 features and a global context of 1,000 transactions of the same flat type.
-- Model A uses eight estimators, seed 20261020 and 32-row query batches. The pretrained weights are unchanged.
+- The seven-specialist approach uses 15 features and up to 10,000 context rows per type (43,004 across all seven contexts).
+- Both experiments use eight estimators, seed 20261020 and 32-row query batches. The pretrained weights are unchanged.
 
 I also use prior transaction history and conservative RPI lags to reduce look-ahead bias. There are still limitations: registration dates alone don't establish when every transaction first became publicly available.
 
@@ -31,23 +31,21 @@ I also use prior transaction history and conservative RPI lags to reduce look-ah
 
 | Component | Purpose |
 | --- | --- |
-| [2024 experiment runner](src/tabpfn4re_hdb/reproduce.py) | Actual TabPFN fit and prediction on the fixed 89-sale inputs. |
-| [Original research driver](reference_code/) | Historical feature-engineering and experiment driver; it depends on the original research archive. |
+| [2024 experiment runner](src/tabpfn4re_hdb/reproduce.py) | Actual TabPFN fit and prediction on the fixed 89- and 4,000-sale inputs. |
+| [Original research drivers](reference_code/) | Historical feature-engineering and experiment driver scripts; these depend on the original research archive. |
 | [Model adapter](src/tabpfn4re_hdb/model.py) | Official TabPFN 3.5 inference for the separate 2026 benchmark. |
 | [Feature engineering](src/tabpfn4re_hdb/historical_features.py) | Transaction history features for the portable benchmark. |
 | [Context selection](src/tabpfn4re_hdb/context.py) | Selection of training examples for the portable benchmark. |
 | [Evaluation metrics](src/tabpfn4re_hdb/metrics.py) | MAPE, MdAPE and other error metrics. |
 | [Tests](tests/) | Automated checks for features and experiment inputs. |
 
-The 3.390% result is not covered by the 2024 runner above; its original code, inputs and configuration still need to be added.
-
-## Run the Model A experiment
+## Run the experiments
 
 I've included the exact model-ready inputs and a standalone inference runner, so you don't need access to my original research archive.
 
-Model A has been rerun with identical predictions and exactly matching metrics. It was also checked from a fresh GitHub clone with access to the original archive blocked. These checks verify the calculations; they aren't third-party scientific validation.
+Both experiments have been rerun with identical predictions and exactly matching metrics. The 89-sale experiment was also checked from a fresh GitHub clone with access to the original archive blocked. These checks verify the calculations; they aren't third-party scientific validation.
 
-- [Installation and commands for Model A](REPRODUCE_2024.md)
+- [Installation and commands for both experiments](REPRODUCE_2024.md)
 - [Model-ready inputs](data/reproduction_2024/)
 - [Result verification reports](results/reproduction/)
 - [Fresh-clone verification](results/reproduction/clean_checkout_verification.json)
@@ -62,7 +60,7 @@ To run inference, follow the experiment instructions. The official checkpoint is
 
 ## What I'm working on next
 
-I've included a separate benchmark for January–October 2026 using official data snapshots, strictly prior-month history and smaller training contexts. It's a different configuration from the Model A experiment. I haven't published a score for the full benchmark yet.
+I've included a separate benchmark for January–October 2026 using official data snapshots, strictly prior-month history and smaller training contexts. It's a different configuration from the 2024 experiments. I haven't published a score for the full benchmark yet.
 
 [2026 benchmark instructions](RUNNING_2026.md) · [Benchmark protocol](protocols/hdb_tabpfn35_2026_benchmark_v2.md)
 
@@ -72,7 +70,7 @@ The data come from the Housing & Development Board via data.gov.sg: [HDB resale 
 
 The historical input bundles were prepared for private research verification, not unrestricted redistribution. They include property-level features that may remain linkable. The original protected data layers, identity salts and model weights are not included.
 
-The [provenance record](PROVENANCE.json), [file checksums](MANIFEST.sha256.json) and result files document the inputs and original experimental measurements. The [reference script](reference_code/) is a copy of the current archive driver; its exact use in the historical execution has not been established.
+The [provenance record](PROVENANCE.json), [file checksums](MANIFEST.sha256.json) and result files document the inputs and original experimental measurements. [Reference scripts](reference_code/) are copies of the current archive drivers; their exact use in the historical executions has not been established.
 
 TabPFN 3.5 is licensed by Prior Labs GmbH under the [TABPFN-3.5 Non-Commercial License](notices/TABPFN35-LICENSE.txt), Copyright © Prior Labs GmbH 2026. Its terms also apply to model outputs. No commercial model or output rights are granted by this repository.
 
