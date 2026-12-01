@@ -60,4 +60,6 @@ The historical input bundles were prepared for private research verification, no
 
 The [provenance record](PROVENANCE.json), [file checksums](MANIFEST.sha256.json) and result files document the inputs and original experimental measurements. [Reference scripts](reference_code/) are copies of the current archive drivers; their exact use in the historical executions has not been established.
 
-TabPFN 3.5 is licensed by Prior Labs GmbH under the [TABPFN-3.5 Non-Commercial License](notices/TABPFN35-LICENSE.txt), Copyright © Prior Labs GmbH 2026. Its terms also apply to model outputs. This project is presented for research review; no commercial model or output rights are granted. I have not selected a license for my own code.
+TabPFN 3.5 is licensed by Prior Labs GmbH under the [TABPFN-3.5 Non-Commercial License](notices/TABPFN35-LICENSE.txt), Copyright © Prior Labs GmbH 2026. Its terms also apply to model outputs. No commercial model or output rights are granted by this repository.
+
+My original project code and associated software documentation are released under the [MIT License](LICENSE). The MIT license does not apply to third-party software, TabPFN weights or outputs, datasets, or other materials governed by separate terms. The applicable third-party licenses and data handling restrictions remain in effect.
