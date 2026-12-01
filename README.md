@@ -17,7 +17,7 @@ These are different populations, so the two scores aren't a head-to-head compari
 
 ### Earlier experiment
 
-In an earlier TabPFN experiment, I recorded **3.390% MAPE on 2,442 properties**. The original experiment report, exact TabPFN version and configuration are not included in this repository yet. The runnable experiments and verification reports below cover the two documented 2024 results only.
+In an earlier TabPFN experiment, I recorded **3.390% MAPE on 2,442 properties**. The original experiment report, code, inputs, exact TabPFN version and configuration are not included in this repository yet. The runnable experiments and verification reports below cover the two documented 2024 results only.
 
 ## My approach
 
@@ -30,6 +30,20 @@ I use previous transactions to build features describing the property, its locat
 I also use prior transaction history and conservative RPI lags to reduce look-ahead bias. There are still limitations: registration dates alone don't establish when every transaction first became publicly available.
 
 [Methodology and limitations](REPRODUCTION.md) · [Experimental protocol](protocols/singapore_hdb_rpi_minimal_q1_global_20261023.md)
+
+## Source code
+
+| Component | Purpose |
+| --- | --- |
+| [2024 experiment runner](src/tabpfn4re_hdb/reproduce.py) | Actual TabPFN fit and prediction on the fixed 89- and 4,000-sale inputs. |
+| [Original research drivers](reference_code/) | Historical feature-engineering and experiment driver scripts; these depend on the original research archive. |
+| [Model adapter](src/tabpfn4re_hdb/model.py) | Official TabPFN 3.5 inference for the separate 2026 benchmark. |
+| [Feature engineering](src/tabpfn4re_hdb/historical_features.py) | Transaction history features for the portable benchmark. |
+| [Context selection](src/tabpfn4re_hdb/context.py) | Selection of training examples for the portable benchmark. |
+| [Evaluation metrics](src/tabpfn4re_hdb/metrics.py) | MAPE, MdAPE and other error metrics. |
+| [Tests](tests/) | Automated checks for features and experiment inputs. |
+
+The 3.390% result is not covered by the 2024 runner above; its original code, inputs and configuration still need to be added.
 
 ## Run the experiments
 
