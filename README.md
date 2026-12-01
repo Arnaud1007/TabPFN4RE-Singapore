@@ -1,47 +1,63 @@
-# TabPFN4RE — Singapore HDB research results
+# TabPFN4RE — Singapore HDB price prediction
 
-My research on predicting Singapore HDB resale prices using **official pretrained TabPFN 3.5**. The repository includes exact frozen model inputs and a standalone inference runner for the two historical experiments. Start with **[2024 experiment instructions](REPRODUCE_2024.md)** to regenerate the two scores; no private archive or Windows-protected intermediates are needed.
+I'm working on a real estate valuation model using Singapore's HDB resale market and the official pretrained TabPFN 3.5 from Prior Labs.
 
-| Experiment | Evaluation population | MAPE | MdAPE |
-| --- | --- | ---: | ---: |
-| [Model A / Q1 2024](results/model_a_q1_2024.json) | 89 selected 3 ROOM / Model A sales | **2.717283%** | 2.400860% |
-| [Seven flat-type specialists / 2024](results/seven_specialists_2024.json) | Matched 4,000-sale development screen | **4.213161%** | 3.275539% |
+My main question is how much the predictions can improve by changing the features and the training context, without retraining the foundation model itself. I'm particularly interested in smaller models specialized by property type.
 
-The 2.7% score describes a selected exploratory cohort. The 4.2% score describes the larger retrospective development experiment after conservative RPI timing corrections. These populations differ, so the figures should not be ranked as a direct comparison. Both are development evidence; neither is a new independent final test or a claim of accuracy across the whole Singapore market.
+## Results so far
 
-## Run TabPFN 3.5
+| Experiment | Transactions | MAPE | MdAPE |
+| --- | ---: | ---: | ---: |
+| [Model A — Q1 2024](results/model_a_q1_2024.json) | 89 | **2.717%** | **2.401%** |
+| [Seven flat-type specialists — 2024](results/seven_specialists_2024.json) | 4,000 | **4.213%** | **3.276%** |
 
-**Run and verify the original experiments:** [the frozen experiment inputs](data/reproduction_2024/) contains the exact context/query matrices, category schemas, targets and inversion factors for the 89-sale and 4,000-sale experiments. [The standalone inference runner](src/tabpfn4re_hdb/reproduce.py) fits official 3.5 on those contexts and regenerates predictions in the original 32-row batches. **Both experiments have been rerun with bit-identical predictions and exactly matching metrics.** The 89-sale replay was also repeated from a fresh GitHub clone with a guard blocking original archive data/source reads; that check passed. See the [regenerated result reports](results/reproduction/) and [clean-checkout receipt](results/reproduction/clean_checkout_verification.json). These checks verify the original experimental results; they do not constitute independent scientific validation. [Instructions and expected outputs](REPRODUCE_2024.md).
+The first result is from a selected cohort of 3-room Model A flats. The second covers a larger matched development sample and includes more conservative timing corrections for the HDB Resale Price Index (RPI).
 
-### Optional 2026 benchmark
+These are different populations, so the two scores aren't a head-to-head comparison. Both are development results, not independent final tests or estimates of accuracy across the entire Singapore market.
 
-The separate 2026 benchmark in `src/tabpfn4re_hdb/runner.py` loads the included official snapshots, builds strict-prior transaction features, selects training contexts, calls the real official 3.5 checkpoint and writes aggregate evaluation metrics. It has no dependency on the private archive. The snapshots are in [`data/official_2026-11-29/`](data/official_2026-11-29/). Model weights are downloaded separately from Prior Labs and verified by hash.
+## My approach
 
-The portable runner evaluates January–October 2026 with a documented, smaller context configuration. It is a new executable benchmark path, **not an exact rerun of the two historical 2024 scores above**. The full portable 3.5 benchmark has not been scored for this repository. [Optional 2026 instructions](RUNNING_2026.md), [method and limits](REPRODUCTION.md), [locked configuration](protocols/hdb_tabpfn35_2026_benchmark_v2.md).
+I use previous transactions to build features describing the property, its location and the local market. The context supplied to TabPFN is where I've been experimenting with specialization.
 
-## Evidence
+- Model A uses 17 features and a global context of 1,000 transactions of the same flat type.
+- The seven-specialist approach uses 15 features and up to 10,000 context rows per type (43,004 across all seven contexts).
+- Both experiments use eight estimators, seed 20261020 and 32-row query batches. The pretrained weights are unchanged.
 
-The result records preserve the original measured metrics, model/checkpoint identity, context settings, feature names, and source artifact hashes. Exact original result files remain in the local research archive. The original two result records preserve archived measurements; new aggregate reports separately record the actual model re-executions and exact prediction-hash matches. Exact minimized context/query datasets are included for rerunning and verifying the experiments. Local archive/prediction paths and original identity salts are omitted.
+I also use prior transaction history and conservative RPI lags to reduce look-ahead bias. There are still limitations: registration dates alone don't establish when every transaction first became publicly available.
 
-- [PROVENANCE.json](PROVENANCE.json) records the original artifact paths/hashes and the source checkout observed during packaging.
-- [reference_code/](reference_code/) contains byte-identical copies of the two current archive driver scripts. Historical execution against those exact code bytes has not been established.
-- [2024 experiment instructions](REPRODUCE_2024.md) gives the two historical inference commands. [Experimental methodology and limitations](REPRODUCTION.md) distinguishes frozen-input replay from rebuilding features from raw sources.
-- [MANIFEST.sha256.json](MANIFEST.sha256.json) records checksums for the files in this package.
+[Methodology and limitations](REPRODUCTION.md) · [Experimental protocol](protocols/singapore_hdb_rpi_minimal_q1_global_20261023.md)
 
-Verify the packaged evidence with standard Python; no model or data download is needed:
+## Run the experiments
 
-```powershell
+I've included the exact model-ready inputs and a standalone inference runner, so you don't need access to my original research archive.
+
+Both experiments have been rerun with identical predictions and exactly matching metrics. The 89-sale experiment was also checked from a fresh GitHub clone with access to the original archive blocked. These checks verify the calculations; they aren't third-party scientific validation.
+
+- [Installation and commands for both experiments](REPRODUCE_2024.md)
+- [Model-ready inputs](data/reproduction_2024/)
+- [Result verification reports](results/reproduction/)
+- [Fresh-clone verification](results/reproduction/clean_checkout_verification.json)
+
+For a quick integrity check, no model download is needed:
+
+```bash
 python scripts/verify_results.py
 ```
 
-This quick check validates package integrity and the committed regenerated reports. The two commands in the [2024 experiment instructions](REPRODUCE_2024.md) perform new model inference; they are the way to independently check the calculations on your machine.
+To run inference, follow the experiment instructions. The official checkpoint is downloaded separately from Prior Labs, subject to its license and any provider access requirements. Rebuilding the entire historical feature pipeline from raw data still requires the original archive.
 
-## Model and data
+## What I'm working on next
 
-The shared official checkpoint SHA-256 is `ece4d67eadfea42eb0e610df5189bea60cb7f31073d81e9c7a019b76eacf0be3`. The 89-sale experiment used a 1,000-row global flat-type context. The seven-specialist result used up to 10,000 context rows per type (43,004 actual rows across the seven specialists), with eight estimators and seed 20261020. No foundation weights were updated.
+I've included a separate benchmark for January–October 2026 using official data snapshots, strictly prior-month history and smaller training contexts. It's a different configuration from the 2024 experiments. I haven't published a score for the full benchmark yet.
 
-The exact model-ready inputs behind the archived scores are included for private research verification. The source reconciliation in [the input documentation](data/reproduction_2024/README.md) distinguishes the quarantined 16 October CSV from the separately acquired and approved 20 October research source used by the experiments. The quarantined source remains untouched. Original raw/protected layers, identity salts and pretrained weights are not bundled. The separate November CSVs belong to the optional 2026 benchmark and are not substituted for the historical inputs. Source licence and model/output-use conditions remain applicable.
+[2026 benchmark instructions](RUNNING_2026.md) · [Benchmark protocol](protocols/hdb_tabpfn35_2026_benchmark_v2.md)
 
-Source: Housing & Development Board through data.gov.sg, [HDB resale registrations](https://data.gov.sg/datasets/d_8b84c4ee58e3cfc0ece0d773c8ca6abc/view) and [quarterly HDB Resale Price Index](https://data.gov.sg/datasets/d_14f63e595975691e7c24a27ae4c07c79/view), under the [Singapore Open Data Licence](https://developers.data.gov.sg/open-data-licence), subject to its attribution and reserved-rights conditions. Dataset links identify the source, not an exact recreation of the historical snapshot.
+## Data, evidence and licensing
 
-The model and outputs are subject to the [TabPFN 3.5 license](notices/TABPFN35-LICENSE.txt), which limits commercial use. The TABPFN-3.5 Model is licensed by Prior Labs GmbH under the TABPFN-3.5 Non-Commercial License. Copyright © Prior Labs GmbH 2026. The included upstream license contains the full attribution and disclaimer terms. This private repository presents personal research for review and grants no commercial model or output rights. No project code license has been selected; repository access alone does not grant a license to reuse the project code.
+The data come from the Housing & Development Board via data.gov.sg: [HDB resale registrations](https://data.gov.sg/datasets/d_8b84c4ee58e3cfc0ece0d773c8ca6abc/view) and the [quarterly Resale Price Index](https://data.gov.sg/datasets/d_14f63e595975691e7c24a27ae4c07c79/view), under the [Singapore Open Data Licence](https://developers.data.gov.sg/open-data-licence). The historical model inputs also include coordinate features derived from OneMap; see the [input documentation](data/reproduction_2024/README.md) for attribution, source reconciliation and handling restrictions.
+
+The historical input bundles were prepared for private research verification, not unrestricted redistribution. They include property-level features that may remain linkable. The original protected data layers, identity salts and model weights are not included.
+
+The [provenance record](PROVENANCE.json), [file checksums](MANIFEST.sha256.json) and result files document the inputs and original experimental measurements. [Reference scripts](reference_code/) are copies of the current archive drivers; their exact use in the historical executions has not been established.
+
+TabPFN 3.5 is licensed by Prior Labs GmbH under the [TABPFN-3.5 Non-Commercial License](notices/TABPFN35-LICENSE.txt), Copyright © Prior Labs GmbH 2026. Its terms also apply to model outputs. This project is presented for research review; no commercial model or output rights are granted. I have not selected a license for my own code.
