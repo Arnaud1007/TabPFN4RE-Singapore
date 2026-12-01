@@ -15,6 +15,10 @@ The first result is from a selected cohort of 3-room Model A flats. The second c
 
 These are different populations, so the two scores aren't a head-to-head comparison. Both are development results, not independent final tests or estimates of accuracy across the entire Singapore market.
 
+### Earlier experiment
+
+In an earlier TabPFN experiment, I recorded **3.390% MAPE on 2,442 properties**. The original experiment report, exact TabPFN version and configuration are not included in this repository yet. The runnable experiments and verification reports below cover the two documented 2024 results only.
+
 ## My approach
 
 I use previous transactions to build features describing the property, its location and the local market. The context supplied to TabPFN is where I've been experimenting with specialization.
